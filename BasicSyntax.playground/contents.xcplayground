@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <playground version='6.0' target-platform='ios' buildActiveScheme='true' importAppTypes='true'>
     <pages>
-        <page name='Intermediate'/>
         <page name='Beginner'/>
+        <page name='Intermediate'/>
         <page name='Functions'/>
         <page name='Optionals'/>
         <page name='Enums'/>
@@ -10,5 +10,11 @@
         <page name='Classes'/>
         <page name='Properties'/>
         <page name='Closures'/>
+        <page name='Protocols'/>
+        <page name='Generics'/>
+        <page name='ErrorHandling'/>
+        <page name='MemoryManagement'/>
+        <page name='Concurrency'/>
+        <page name='SwiftUIObservation'/>
     </pages>
 </playground>

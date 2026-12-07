@@ -1,54 +1,34 @@
-import Foundation
-import UIKit
+//: [Previous](@previous)
+//: # Structures
+//: A structure groups properties and methods into a value type. An assignment makes a logically independent copy.
+//: A var binding lets you change its mutable properties. A let binding keeps the entire value fixed.
 
-/*
- Structs: complex data types made up of multiple values. They are common in SwiftUI for modeling
- JSON responses, and acting as a data source for manipulation.
- 
- Structs are immutable in Swift, so they have a fixed value and we can't change them.
- 
- Also - static keyword is used to ensure a variable or method belongs to that struct or
- class.
- 
- public     declarations are accessible from everywhere
- private    declarations are accessible only within the defined class or struct
- fileprivate    declarations are accessible only within the current swift file
- internal     declarations are accessible only within the defined module (default)
- */
-
-/**
- This is how we declare a struct:
- 
- We can also add methods to structs as well. Methods are functions inside of Structs are Classes.
- */
+/// A person’s outfit and height.
 struct Person {
-    var clothes: String
-    var height: String
-    
-    func getDetails() {
-        print("I'm wearing \(clothes) and I'm \(height) tall.")
+    var clothing: String
+    let height: String
+
+    /// A sentence describing the person.
+    var description: String {
+        "I'm wearing \(clothing) and I'm \(height) tall."
+    }
+
+    /// Changes the person's outfit.
+    mutating func changeClothing(to clothing: String) {
+        self.clothing = clothing
     }
 }
 
-let stefan = Person(clothes: "Balenciaga", height: "5'10")
+//: Swift provides a memberwise initializer here because Person declares no initializer of its own.
 
-/**
- We can access the values of the struct by using dot notation:
- */
-print(stefan.clothes) // Balenciaga
+let stefan = Person(clothing: "Balenciaga", height: "5'10")
+print(stefan.clothing) // Balenciaga
 print(stefan.height) // 5'10
 
 var stefanCopy = stefan
-stefanCopy.clothes = "H&M"
-print(stefan) // Person(clothes: "Balenciaga", height: "5\'10")
+stefanCopy.changeClothing(to: "H&M")
 
-print(stefanCopy) // Person(clothes: "H&M", height: "5\'10")
+print(stefan.description) // I'm wearing Balenciaga and I'm 5'10 tall.
+print(stefanCopy.description) // I'm wearing H&M and I'm 5'10 tall.
 
-/**
- output:
- 
- I'm wearing Balenciaga and I'm 5'10 tall.
- I'm wearing H&M and I'm 5'10 tall.
- */
-stefan.getDetails()
-stefanCopy.getDetails()
+//: [Next](@next)

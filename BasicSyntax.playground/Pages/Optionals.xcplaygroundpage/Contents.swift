@@ -1,58 +1,43 @@
-import Foundation
-import UIKit
+//: [Previous](@previous)
+//: # Optionals
+//: An optional has a known wrapped type. It contains a value of that type or nil.
 
-/*
- Optionals - an optional variable we can use if we do not know the return type,
- or if the info exists.
- 
- We have to unwrap these optionals with the ! "NOT" operator.
- */
+let nickname: String? = nil
+print(nickname ?? "Guest") // Guest
 
-/**
- Below is an example of an optional without unwrapping the value, and setting the string to nil, so it should print nil.
- */
-var myString:String? = nil
+//: Optional binding makes the unwrapped value available inside the if block. Int.init returns nil for text it can’t convert.
 
-if myString != nil {
-    print(myString ?? "0")
-} else {
-   print("myString has nil value") // output - myString has nil value
+for text in ["27", "unknown"] {
+    if let age = Int(text) {
+        print("Age is \(age).")
+    } else {
+        print("Age is unavailable.")
+    }
 }
 
-/**
- Below the code prints out as an optional because it was not unwrapped properly.
- */
-var myString2:String?
+//: A guard statement leaves the current scope if binding fails. Use guard let name as shorthand for guard let name = name.
+//: The unwrapped value is available after the guard.
 
-myString2 = "Hello, Swift 4!"
+/// Prints the name when one is available.
+func printName(_ name: String?) {
+    guard let name else {
+        print("No name provided.")
+        return
+    }
 
-if myString2 != nil {
-    print(myString2 ?? "1")
-} else {
-   print("myString has nil value") // output - Optional("Hello, Swift 4!")
+    print(name)
 }
 
-/**
- Below is the example of the code unwrapped properly with the not operator in the condition.
- */
-var myString3:String?
+printName("Stefan")
+printName(nil)
 
-myString3 = "Hello, Swift 4!"
+//: Optional chaining stops at nil. Use ?? to supply a fallback where the fallback makes sense.
 
-if myString3 != nil {
-   print(myString3 ?? "2")
-} else {
-   print("myString has nil value") // output - Hello, Swift 4!
-}
+let languagesByPerson = ["Stefan": "Swift"]
+print(languagesByPerson["Stefan"]?.uppercased() ?? "UNKNOWN") // SWIFT
+print(languagesByPerson["Bob"]?.uppercased() ?? "UNKNOWN") // UNKNOWN
 
-/**
- Lastly, we can specify the automatic unwrapping of a value by adding a not operator to the declaration initially.
- */
-var myString4:String!
-myString4 = "Hello, Swift 4!"
+//: A postfix ! unwraps an optional and traps if it is nil. The prefix ! negates a Boolean.
+//: A declaration such as String! is an implicitly unwrapped optional. Use it when a separate initialization step guarantees the value before use.
 
-if myString4 != nil {
-    print(myString4 ?? "3")
-} else {
-   print("myString has nil value")
-}
+//: [Next](@next)

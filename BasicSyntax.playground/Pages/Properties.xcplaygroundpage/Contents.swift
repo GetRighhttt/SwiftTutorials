@@ -1,50 +1,49 @@
-import Foundation
-import UIKit
+//: [Previous](@previous)
+//: # Properties
+//: A stored property holds a value. A computed property calculates a value when it is read.
+//: The willSet observer runs before a new value is stored and sees newValue. The didSet observer runs afterward and sees oldValue.
 
-/*
- Structs and classes have properties that they can use to achieve better results and
- set restraints.
- */
+/// A height measurement in inches.
+struct Height {
+    /// The number of inches in one foot.
+    static let inchesPerFoot = 12
 
-/**
- willset and didset are property observes that we can use to manipulate data.
- 
- willset is used before data is changed and didset is used after.
- */
-struct NewPerson {
-    
-    var height: String {
-        
-        // here we can call willset and didset in the struct
+    /// The stored height in inches.
+    var inches: Int {
         willSet {
-            changeUI(msg: "Changing from \(height) to \(newValue).")
+            print("Changing from \(inches) to \(newValue) inches.")
         }
-        
-        // now didset
         didSet {
-            changeUI(msg: "I just changed from \(oldValue) to \(height)")
+            print("Changed from \(oldValue) to \(inches) inches.")
         }
     }
-    
-    // we can also use getters and setters in classes and structs.
-    var newHeight: String {
-        get {
-            return "\(height) + 2"
-        }
+
+    /// The height as feet and remaining inches.
+    var description: String {
+        let feet = inches / Self.inchesPerFoot
+        let remainingInches = inches % Self.inchesPerFoot
+        return "\(feet) ft \(remainingInches) in"
     }
 }
 
-func changeUI(msg: String) {
-    print(msg)
+var height = Height(inches: 70)
+height.inches = 72
+print(height.description) // 6 ft 0 in
+
+//: Use private for an implementation detail. Use private(set) when callers need to read a value and the type should control how it changes.
+
+/// A count that increases through recordVisit().
+struct VisitCounter {
+    private(set) var count = 0
+
+    /// Adds one visit.
+    mutating func recordVisit() {
+        count += 1
+    }
 }
 
-/**
- Changing from 5'10 to 6'0.
- I just changed from 5'10 to 6'0
- */
-var stefan = NewPerson(height: "5'10")
-stefan.height = "6'0"
+var visits = VisitCounter()
+visits.recordVisit()
+print(visits.count) // 1
 
-print(
-    stefan.newHeight
-)
+//: [Next](@next)

@@ -1,101 +1,71 @@
-import Foundation
-import UIKit
+//: [Previous](@previous)
+//: # Classes
+//: A class is a reference type. Two bindings can refer to the same instance, even when both bindings use let.
 
-/*
- Classes: very similar to structs except there are a few key differences -
- 
- 1. need to write your own initializers.
- 2. classes hold state while structs don't.
- 3. classes practice inheritance, which means they can build on top of eachother.
- 4. an instance of a class is called an object, and the same in memory.
- */
-
-/**
- Example:
- 
- classes have to have an initializer, or be declared as optionals, which we can use the Init() method for.
- */
+/// A person whose clothing can change.
 class Person {
-    var fashion: String
-    var height: String
-    
-    // self keyword is necessary when working with CLOSURES.. it's similar to "this" in java.
-    init(fashion: String, height: String) {
-        self.fashion = fashion
+    var clothing: String
+    let height: String
+
+    /// Creates a person with the given clothing and height.
+    init(clothing: String, height: String) {
+        self.clothing = clothing
         self.height = height
     }
 }
 
-/**
- Here is how we call information in a class a declare an object of a class
- */
-var stefan = Person(fashion: "Balenciaga", height: "5'10")
-print(
-    stefan.fashion // Balenciaga
-)
-print(
-    stefan.height // 5'10
-)
+let stefan = Person(clothing: "Balenciaga", height: "5'10")
+let samePerson = stefan
+samePerson.clothing = "H&M"
 
-/**
- Here is an example of inheritance.
- */
+print(stefan.clothing) // H&M
+print(stefan === samePerson) // true
+
+//: ## Inheritance
+//: A subclass can override inherited methods. Classes don’t get a memberwise initializer. A subclass can inherit an initializer when it meets Swift’s initializer inheritance rules.
+
+/// A singer with a name and age.
 class Singer {
-    var name: String
-    var age: Int
-    
+    let name: String
+    let age: Int
+
+    /// Creates a singer with the given name and age.
     init(name: String, age: Int) {
         self.name = name
         self.age = age
     }
-    
+
+    /// Prints the singer’s line.
     func sing() {
-        print("hahahahaha")
+        print("La la la")
     }
 }
 
-/**
- This is how a class extends or builds upon another class.
- */
-class RandBSinger: Singer {
+/// A singer who performs rhythm and blues.
+class RhythmAndBluesSinger: Singer {
     override func sing() {
-        print("Here I am!!!")
+        print("Here I am!")
     }
 }
 
-var bob = RandBSinger(name: "Bob", age: 25)
-print(
-    bob.name // Bob
-)
-print(
-    bob.age // 25
-)
-bob.sing() // Here I am!!!
+let bob = RhythmAndBluesSinger(name: "Bob", age: 25)
+print(bob.name, bob.age) // Bob 25
+bob.sing() // Here I am!
 
-/**
- Lastly, we will show how to use another variable in an init block, and call the super keyword.
- */
-class NewestSinger : Singer {
-    var noiseLevel: Int
-    
+//: A designated subclass initializer sets its own stored properties before calling super.init.
+
+/// A singer with a recorded noise level.
+class AmplifiedSinger: Singer {
+    let noiseLevel: Int
+
+    /// Creates a singer with a recorded noise level.
     init(name: String, age: Int, noiseLevel: Int) {
         self.noiseLevel = noiseLevel
         super.init(name: name, age: age)
     }
-    
-    override func sing() {
-        print("Overriden")
-    }
 }
 
-var abob = NewestSinger(name: "aBob", age: 30, noiseLevel: 30)
-print(
-    abob.name // aBob
-)
-print(
-    abob.age // 30
-)
-print (
-    abob.noiseLevel // 30
-)
-abob.sing() // Overriden
+let amplifiedSinger = AmplifiedSinger(name: "Bob", age: 30, noiseLevel: 30)
+print(amplifiedSinger.name, amplifiedSinger.noiseLevel) // Bob 30
+
+//: [Next](@next)

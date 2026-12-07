@@ -1,54 +1,34 @@
-import Foundation
-import UIKit
+//: [Previous](@previous)
+//: # Functions
+//: Use a verb for a function that performs an action. Omit the return type when there’s no result to use.
 
-/*
- Here we will go over functions in Swift.
- ---------------------------------------------------------------------------------------------------------------------------
- */
-
-/**
- Functions allow us to reuse code and adhere to clean code.
- They allow us to repeat blocks of code without having to write the same code over and over again.
- 
- first we declare a function, then call it.
- */
-func favoriteSport() {
-    print("Basketball")
+/// Prints a greeting for the given name.
+func greet(_ name: String) {
+    print("Hello, \(name)!")
 }
 
-favoriteSport() // prints Basketball
+greet("Stefan") // Hello, Stefan!
 
-/**
- The function below allows us to pass in a sport and it returns a string variable, which is the sport.
- */
-func mySport(sport: String) -> String {
-    return sport
+//: An argument label describes the value at the call site. The parameter name is used inside the function.
+//: The underscore in greet removes its argument label. Functions with a single expression can omit return.
+
+/// Returns the greeting in the requested style.
+func greeting(for name: String, isFormal: Bool = false) -> String {
+    if isFormal {
+        return "Good day, \(name)."
+    }
+
+    return "Hi, \(name)!"
 }
 
-print(mySport(sport: "Football")) // prints Football
+print(greeting(for: "Stefan")) // Hi, Stefan!
+print(greeting(for: "Stefan", isFormal: true)) // Good day, Stefan.
 
-/**
- We could also declare a function with no return type
- */
-func thisSport(sport: String) {
-    print("This is the sport: \(sport)")
+/// Returns the number of seconds in the given number of minutes.
+func seconds(in minutes: Int) -> Int {
+    minutes * 60
 }
-thisSport(sport: "Soccer") // This is the sport: Soccer
 
-/**
- Swift allows us to use external parameters to call when the function is called, and internal parameters for the function.
- 
- We can also replace the myString parameter with an underscore, which means no parameter should be called.
- */
-func myString(myString string: String) {
-    print("Here \(string)")
-}
-myString(myString: ": The new string using 'myString'.") // Here : The new string using 'myString'.
+print(seconds(in: 2)) // 120
 
-/**
- with underscore.
- */
-func newString(_ string: String) {
-    print("Here \(string)")
-}
-newString(": no parameter called here.") // Here : no parameter called here.
+//: [Next](@next)
